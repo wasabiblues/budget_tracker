@@ -39,8 +39,78 @@ class BudgetManager:
         return self.calculate_income() - self.calculate_expenses()
 
 
+
+def add_transaction(manager):
+    while True:
+        try:
+            amount = float(input("Enter amount: "))
+
+            if amount > 0:
+                break
+            else:
+                print("Amount must be greater than zero.")
+
+        except ValueError:
+            print("Please enter a valid number.")
+
+    category = input("Enter category: ")
+    transaction_type = input("Enter type (income/expense): ")
+    date = input("Enter date: ")
+
+    transaction = Transaction(amount, category, transaction_type, date)
+    manager.add_transaction(transaction)
+
+    print("Transaction added successfully!")
+
+def view_transactions(manager):
+    if len(manager.transactions) == 0:
+        print("No transactions found.")
+
+    else:
+        for transaction in manager.transactions:
+            print("\nAmount:", transaction.amount)
+            print("Category:", transaction.category)
+            print("Type:", transaction.transaction_type)
+            print("Date:", transaction.date)
+
+
+
 def main():
     print("Welcome to my Budget Tracker!")
+    manager = BudgetManager()
+
+    while True:
+        print("\n1. Add Transaction")
+        print("2. View Transactions")
+        print("3. View Balance")
+        print("4. Convert Currency")
+        print("5. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            print("Add Transaction selected")
+            add_transaction(manager)
+
+        elif choice == "2":
+            print("View Transactions selected")
+            view_transactions(manager)
+
+        elif choice == "3":
+            print("View Balance selected")
+            print("Total Income:", manager.calculate_income())
+            print("Total Expenses:", manager.calculate_expenses())
+            print("Current Balance:", manager.calculate_balance())
+
+        elif choice == "4":
+            print("Convert Currency selected")
+
+        elif choice == "5":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
 
 
 main()
