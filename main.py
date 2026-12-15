@@ -1,4 +1,6 @@
+
 CATEGORIES = ("Food", "Rent", "Freelance", "Utilities", "Entertainment")
+
 
 class Transaction:
     def __init__(self, amount, category, transaction_type, date):
@@ -14,9 +16,9 @@ class BudgetManager:
         self.used_categories = set()
 
     def add_transaction(self, transaction):
-     self.transactions.append(transaction)
-     self.used_categories.add(transaction.category)
-     
+        self.transactions.append(transaction)
+        self.used_categories.add(transaction.category)
+
     def calculate_income(self):
         total = 0
 
@@ -39,7 +41,6 @@ class BudgetManager:
         return self.calculate_income() - self.calculate_expenses()
 
 
-
 def add_transaction(manager):
     while True:
         try:
@@ -53,14 +54,34 @@ def add_transaction(manager):
         except ValueError:
             print("Please enter a valid number.")
 
-    category = input("Enter category: ")
-    transaction_type = input("Enter type (income/expense): ")
-    date = input("Enter date: ")
+    while True:
+        category = input("Enter category: ").strip().title()
+        if category in CATEGORIES:
+            break
+        else:
+            print("Invalid category. Please choose from:", CATEGORIES)
+
+    while True:
+        transaction_type = input("Enter type (income/expense): ").lower()
+
+        if transaction_type == "income" or transaction_type == "expense":
+            break
+        else:
+            print("Invalid type. Please enter income or expense.")
+
+    while True:
+        date = input("Enter date: ").strip()
+
+        if date:
+            break
+        else:
+            print("Date cannot be empty.")
 
     transaction = Transaction(amount, category, transaction_type, date)
     manager.add_transaction(transaction)
 
     print("Transaction added successfully!")
+
 
 def view_transactions(manager):
     if len(manager.transactions) == 0:
@@ -72,7 +93,6 @@ def view_transactions(manager):
             print("Category:", transaction.category)
             print("Type:", transaction.transaction_type)
             print("Date:", transaction.date)
-
 
 
 def main():
