@@ -1,4 +1,6 @@
 
+from datetime import datetime
+
 CATEGORIES = ("Food", "Rent", "Freelance", "Utilities", "Entertainment")
 
 
@@ -70,12 +72,14 @@ def add_transaction(manager):
             print("Invalid type. Please enter income or expense.")
 
     while True:
-        date = input("Enter date: ").strip()
-
-        if date:
+        date = input("Enter date (YYYY-MM-DD): ").strip()
+            
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
             break
-        else:
-            print("Date cannot be empty.")
+        except ValueError:
+             print("Invalid date. Please use YYYY-MM-DD.")
+
 
     transaction = Transaction(amount, category, transaction_type, date)
     manager.add_transaction(transaction)
