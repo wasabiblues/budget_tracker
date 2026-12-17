@@ -28,5 +28,23 @@
         "category": "Food",
         "transaction_type": "expense",
         "date": "1111-12-20"
+    },
+    {
+        "amount": 111.0,
+        "category": "Food",
+        "transaction_type": "expense",
+        "date": "1111-11-11"
+    },
+    {
+        "amount": 143214.0,
+        "category": "Freelance",
+        "transaction_type": "income",
+        "date": "1111-11-11"
+    },
+    {
+        "amount": 12.0,
+        "category": "Food",
+        "transaction_type": "expense",
+        "date": "1111-11-11"
     }
 ]

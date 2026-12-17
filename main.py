@@ -1,5 +1,5 @@
-
 import json
+import requests
 from datetime import datetime
 
 CATEGORIES = ("Food", "Rent", "Freelance", "Utilities", "Entertainment")
@@ -55,6 +55,9 @@ class BudgetManager:
 
         except FileNotFoundError:
             print("No previous transactions found.")
+
+        except json.JSONDecodeError:
+            print("Error: Transaction file contains invalid data.")
 
     def calculate_income(self):
         total = 0
@@ -135,6 +138,41 @@ def view_transactions(manager):
             print("Date:", transaction.date)
 
 
+def convert_currency(manager):
+    try:
+        amount = manager.calculate_balance()
+
+        currency = input(
+            "Enter target currency (e.g. NPR, EUR, GBP): "
+        ).strip().upper()
+
+        url = "https://open.er-api.com/v6/latest/USD"
+
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+
+        data = response.json()
+        rates = data["rates"]
+
+        if currency in rates:
+            converted_amount = amount * rates[currency]
+
+            print("Your balance:", round(amount, 2), "USD")
+            print(
+                "Converted balance:",
+                round(converted_amount, 2),
+                currency
+            )
+
+        else:
+            print("Invalid currency code.")
+
+    except requests.exceptions.RequestException as error:
+        print("Currency conversion failed:", error)
+
+    except (KeyError, ValueError):
+        print("Could not process the currency data.")
+
 def main():
     print("Welcome to my Budget Tracker!")
 
@@ -166,6 +204,7 @@ def main():
 
         elif choice == "4":
             print("Convert Currency selected")
+            convert_currency(manager)
 
         elif choice == "5":
             print("Goodbye!")
