@@ -1,4 +1,5 @@
 
+import json
 from datetime import datetime
 
 CATEGORIES = ("Food", "Rent", "Freelance", "Utilities", "Entertainment")
@@ -20,6 +21,40 @@ class BudgetManager:
     def add_transaction(self, transaction):
         self.transactions.append(transaction)
         self.used_categories.add(transaction.category)
+
+    def save_transactions(self):
+        data = []
+
+        for transaction in self.transactions:
+            transaction_data = {
+                "amount": transaction.amount,
+                "category": transaction.category,
+                "transaction_type": transaction.transaction_type,
+                "date": transaction.date
+            }
+
+            data.append(transaction_data)
+
+        with open("transactions.json", "w") as file:
+            json.dump(data, file, indent=4)
+
+    def load_transactions(self):
+        try:
+            with open("transactions.json", "r") as file:
+                data = json.load(file)
+
+            for item in data:
+                transaction = Transaction(
+                    item["amount"],
+                    item["category"],
+                    item["transaction_type"],
+                    item["date"]
+                )
+
+                self.add_transaction(transaction)
+
+        except FileNotFoundError:
+            print("No previous transactions found.")
 
     def calculate_income(self):
         total = 0
@@ -58,6 +93,7 @@ def add_transaction(manager):
 
     while True:
         category = input("Enter category: ").strip().title()
+
         if category in CATEGORIES:
             break
         else:
@@ -73,18 +109,18 @@ def add_transaction(manager):
 
     while True:
         date = input("Enter date (YYYY-MM-DD): ").strip()
-            
+
         try:
             datetime.strptime(date, "%Y-%m-%d")
             break
         except ValueError:
-             print("Invalid date. Please use YYYY-MM-DD.")
-
+            print("Invalid date. Please use YYYY-MM-DD.")
 
     transaction = Transaction(amount, category, transaction_type, date)
     manager.add_transaction(transaction)
+    manager.save_transactions()
 
-    print("Transaction added successfully!")
+    print("Transaction saved successfully!")
 
 
 def view_transactions(manager):
@@ -101,7 +137,9 @@ def view_transactions(manager):
 
 def main():
     print("Welcome to my Budget Tracker!")
+
     manager = BudgetManager()
+    manager.load_transactions()
 
     while True:
         print("\n1. Add Transaction")

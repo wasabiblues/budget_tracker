@@ -1,0 +1,32 @@
+[
+    {
+        "amount": 22.0,
+        "category": "Food",
+        "transaction_type": "income",
+        "date": "1111-22"
+    },
+    {
+        "amount": 22.0,
+        "category": "Food",
+        "transaction_type": "income",
+        "date": "1111-22-22"
+    },
+    {
+        "amount": 1000.0,
+        "category": "Freelance",
+        "transaction_type": "income",
+        "date": "1111-11-12"
+    },
+    {
+        "amount": 1000.0,
+        "category": "Food",
+        "transaction_type": "expense",
+        "date": "1000-12-12"
+    },
+    {
+        "amount": 44.0,
+        "category": "Food",
+        "transaction_type": "expense",
+        "date": "1111-12-20"
+    }
+]
